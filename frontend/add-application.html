@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Application — ApplyTrack</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+    <aside id="app-sidebar" class="sidebar" aria-label="Application navigation"></aside>
+
+    <div class="app-main-wrap">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main id="main-content" class="app-content">
+        <section class="page-hero" aria-labelledby="add-app-heading">
+          <div>
+            <h2 id="add-app-heading" class="page-hero__heading">Add Job Application</h2>
+            <p class="page-hero__sub">Record a new role you have applied for to track its progress.</p>
+          </div>
+          <a href="applications.html" class="btn btn-secondary">Back to Applications</a>
+        </section>
+
+        <section id="application-form-card" class="card card--form" aria-labelledby="form-card-title">
+          <div class="card__header">
+            <div>
+              <h3 id="form-card-title" class="card__title">Application Details</h3>
+              <p class="card__subtitle">All fields marked with * are required.</p>
+            </div>
+          </div>
+
+          <div id="app-form-alert" class="alert alert--error" role="alert" hidden>
+            <div class="alert__body">
+              <span class="alert__icon" aria-hidden="true">⚠</span>
+              <span id="app-form-alert-text">Please fill in all required fields.</span>
+            </div>
+          </div>
+
+          <form id="application-form" data-mode="add" class="form-stack" novalidate>
+            <div class="field">
+              <label for="company" class="field__label">
+                Company Name <span class="field__required" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="company"
+                name="company"
+                class="form-control"
+                placeholder="e.g. Stripe, Atlassian, Google"
+                minlength="2"
+                maxlength="100"
+                enterkeyhint="next"
+                data-error="company-error"
+                required
+              >
+              <div id="company-error" class="error-msg">
+                <span role="img" aria-label="Error">⚠</span> Enter the company name (at least 2 characters).
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="role" class="field__label">
+                Job Role <span class="field__required" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="role"
+                name="role"
+                class="form-control"
+                placeholder="e.g. Full Stack Software Engineer"
+                minlength="2"
+                maxlength="120"
+                enterkeyhint="next"
+                data-error="role-error"
+                required
+              >
+              <div id="role-error" class="error-msg">
+                <span role="img" aria-label="Error">⚠</span> Enter the job title or role (at least 2 characters).
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="application-date" class="field__label">
+                Application Date <span class="field__required" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="date"
+                id="application-date"
+                name="applicationDate"
+                class="form-control"
+                data-error="date-error"
+                required
+              >
+              <div id="date-error" class="error-msg">
+                <span role="img" aria-label="Error">⚠</span> Select a valid application date.
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="status" class="field__label">
+                Application Status <span class="field__required" aria-hidden="true">*</span>
+              </label>
+              <select id="status" name="status" class="form-control" data-error="status-error" required>
+                <option value="Applied">Applied</option>
+                <option value="Shortlisted">Shortlisted</option>
+                <option value="Interview">Interview</option>
+                <option value="Selected">Selected</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+              <div id="status-error" class="error-msg">
+                <span role="img" aria-label="Error">⚠</span> Choose an application status.
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <a href="dashboard.html" class="btn btn-secondary">Cancel</a>
+              <button type="submit" class="btn btn-primary">Save Application</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/application-form.js"></script>
+</body>
+</html>

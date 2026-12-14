@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — ApplyTrack</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#signup-form" class="skip-link">Skip to sign up form</a>
+
+  <div class="auth-layout">
+    <aside class="auth-aside" aria-label="Product overview">
+      <a href="index.html" class="brand">
+        <span class="brand__logo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="7" width="18" height="14" rx="2"></rect>
+            <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            <path d="M3 13h18"></path>
+          </svg>
+        </span>
+        <span>ApplyTrack</span>
+      </a>
+
+      <div class="auth-aside__content">
+        <h2 class="auth-aside__title">Build a clear, searchable record of your job search.</h2>
+        <p class="auth-aside__text">
+          Create your personal account to track applications, monitor interview progress, and celebrate offers.
+        </p>
+
+        <div class="auth-aside__metrics">
+          <div class="auth-metric">
+            <strong>Private</strong>
+            <span>Your own application log</span>
+          </div>
+          <div class="auth-metric">
+            <strong>Structured</strong>
+            <span>Clear status analytics</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-aside__footer">
+        DInterns Full Stack Internship • Task 03
+      </div>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <div class="auth-card__mobile-brand">
+          <a href="index.html" class="brand">
+            <span class="brand__logo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="7" width="18" height="14" rx="2"></rect>
+                <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                <path d="M3 13h18"></path>
+              </svg>
+            </span>
+            <span>ApplyTrack</span>
+          </a>
+        </div>
+
+        <header class="auth-card__header">
+          <h1 class="auth-card__title">Create your account</h1>
+          <p class="auth-card__subtitle">Start tracking your job applications in seconds.</p>
+        </header>
+
+        <div id="signup-alert" class="alert alert--error" role="alert" hidden>
+          <div class="alert__body">
+            <span class="alert__icon" aria-hidden="true">⚠</span>
+            <span id="signup-alert-text">Please review the errors below.</span>
+          </div>
+        </div>
+
+        <form id="signup-form" class="form-stack" novalidate>
+          <div class="field">
+            <label for="full-name" class="field__label">
+              Full name <span class="field__required" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              id="full-name"
+              name="name"
+              class="form-control"
+              placeholder="Alex Morgan"
+              autocomplete="name"
+              minlength="2"
+              maxlength="80"
+              enterkeyhint="next"
+              data-error="name-error"
+              required
+            >
+            <div id="name-error" class="error-msg">
+              <span role="img" aria-label="Error">⚠</span> Enter your full name (at least 2 characters).
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email" class="field__label">
+              Email address <span class="field__required" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="form-control"
+              placeholder="you@example.com"
+              autocomplete="username"
+              spellcheck="false"
+              enterkeyhint="next"
+              data-error="email-error"
+              required
+            >
+            <div id="email-error" class="error-msg">
+              <span role="img" aria-label="Error">⚠</span> Enter an email address in the format you@example.com.
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="password" class="field__label">
+              Password <span class="field__required" aria-hidden="true">*</span>
+            </label>
+            <ul id="password-rules" class="rules-list">
+              <li>At least 8 characters</li>
+              <li>Mix of letters and numbers recommended</li>
+            </ul>
+            <div class="input-wrap">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                class="form-control"
+                placeholder="Create a strong password"
+                autocomplete="new-password"
+                minlength="8"
+                aria-describedby="password-rules"
+                enterkeyhint="next"
+                data-error="password-error"
+                required
+              >
+              <button
+                type="button"
+                class="password-toggle"
+                data-password-toggle="password"
+                aria-pressed="false"
+                aria-label="Show password"
+              >
+                Show
+              </button>
+            </div>
+            <div id="password-error" class="error-msg">
+              <span role="img" aria-label="Error">⚠</span> Password must be at least 8 characters long.
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="confirm-password" class="field__label">
+              Confirm password <span class="field__required" aria-hidden="true">*</span>
+            </label>
+            <div class="input-wrap">
+              <input
+                type="password"
+                id="confirm-password"
+                name="confirmPassword"
+                class="form-control"
+                placeholder="Re-enter your password"
+                autocomplete="new-password"
+                minlength="8"
+                enterkeyhint="done"
+                data-error="confirm-error"
+                required
+              >
+              <button
+                type="button"
+                class="password-toggle"
+                data-password-toggle="confirm-password"
+                aria-pressed="false"
+                aria-label="Show password"
+              >
+                Show
+              </button>
+            </div>
+            <div id="confirm-error" class="error-msg">
+              <span role="img" aria-label="Error">⚠</span> Passwords must match.
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block">Create Account</button>
+        </form>
+
+        <p class="auth-card__footer">
+          Already have an account? <a href="login.html">Log in</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

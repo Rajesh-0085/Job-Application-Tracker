@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Applications — ApplyTrack</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+    <aside id="app-sidebar" class="sidebar" aria-label="Application navigation"></aside>
+
+    <div class="app-main-wrap">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main id="main-content" class="app-content">
+        <section class="page-hero" aria-labelledby="apps-heading">
+          <div>
+            <h2 id="apps-heading" class="page-hero__heading">Application Management</h2>
+            <p class="page-hero__sub">Search, filter by status, edit details, or remove applications from your tracker.</p>
+          </div>
+          <div class="row-actions">
+            <a href="add-application.html" class="btn btn-primary">+ Add Application</a>
+          </div>
+        </section>
+
+        <!-- Error Message Banner -->
+        <div id="applications-error" class="alert alert--error" role="alert" hidden>
+          <div class="alert__body">
+            <span class="alert__icon" aria-hidden="true">⚠</span>
+            <span id="applications-error-text">Unable to load applications right now. Please check your connection and try again.</span>
+          </div>
+          <button type="button" id="retry-load-btn" class="btn btn-secondary btn-sm">Retry</button>
+        </div>
+
+        <section class="card" aria-label="Applications directory">
+          <!-- Search and Filter Controls -->
+          <search>
+            <form id="filter-search-form" class="toolbar">
+              <div class="toolbar__controls">
+                <div class="field toolbar__search">
+                  <label for="search-input" class="field__label">Search by company or role</label>
+                  <div class="search-input-wrap">
+                    <svg class="search-input-wrap__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                    <input
+                      type="search"
+                      id="search-input"
+                      name="q"
+                      class="form-control"
+                      placeholder="e.g. Stripe, Frontend Engineer..."
+                      spellcheck="false"
+                      enterkeyhint="search"
+                    >
+                  </div>
+                </div>
+
+                <div class="field toolbar__filter">
+                  <label for="status-filter" class="field__label">Filter by status</label>
+                  <select id="status-filter" name="status" class="form-control">
+                    <option value="All">All Statuses</option>
+                    <option value="Applied">Applied</option>
+                    <option value="Shortlisted">Shortlisted</option>
+                    <option value="Interview">Interview</option>
+                    <option value="Selected">Selected</option>
+                    <option value="Rejected">Rejected</option>
+                  </select>
+                </div>
+
+                <button type="button" id="clear-filters-btn" class="btn btn-secondary" hidden>Clear Filters</button>
+              </div>
+
+              <div class="view-toggle" role="group" aria-label="Layout view">
+                <button type="button" id="view-table-btn" class="view-toggle__btn" aria-pressed="true">Table</button>
+                <button type="button" id="view-cards-btn" class="view-toggle__btn" aria-pressed="false">Cards</button>
+              </div>
+            </form>
+          </search>
+
+          <div class="results-meta">
+            <span id="results-count" aria-live="polite">Showing 0 applications</span>
+          </div>
+
+          <!-- Table View -->
+          <div id="applications-table-wrap" tabindex="0" role="region" aria-label="Applications table" class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Company</th>
+                  <th scope="col">Job Role</th>
+                  <th scope="col">Application Date</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="applications-table-body"></tbody>
+            </table>
+          </div>
+
+          <!-- Cards View -->
+          <div id="applications-cards-grid" class="app-cards-grid" hidden></div>
+
+          <!-- Empty State -->
+          <div id="applications-empty-state" class="empty-state" hidden>
+            <div class="empty-state__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+            <h3 id="empty-state-title" class="empty-state__title">No matching applications found</h3>
+            <p id="empty-state-desc" class="empty-state__desc">Try adjusting your search keywords or clearing the active status filter.</p>
+            <div class="row-actions" style="justify-content: center;">
+              <button type="button" id="empty-reset-btn" class="btn btn-secondary">Clear Filters</button>
+              <a href="add-application.html" class="btn btn-primary">+ Add Application</a>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Native Delete Confirmation Dialog -->
+  <dialog id="delete-confirm-dialog" class="confirm-dialog" aria-labelledby="delete-dialog-title">
+    <div class="confirm-dialog__head">
+      <div class="confirm-dialog__icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+      </div>
+      <div>
+        <h1 id="delete-dialog-title" class="confirm-dialog__title">Delete application?</h1>
+      </div>
+    </div>
+    <p class="confirm-dialog__body">
+      Are you sure you want to remove <strong id="delete-dialog-target">this application</strong>? This action cannot be undone.
+    </p>
+    <form method="dialog" class="confirm-dialog__actions">
+      <button type="submit" value="cancel" class="btn btn-secondary" autofocus>Cancel</button>
+      <button type="submit" value="delete" class="btn btn-danger">Delete</button>
+    </form>
+  </dialog>
+
+  <script src="js/api.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/applications.js"></script>
+</body>
+</html>
